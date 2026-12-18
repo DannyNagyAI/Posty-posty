@@ -1,0 +1,103 @@
+.app[data-page=home]{
+ --choices:min(810px,90%);
+ --height:clamp(298px,45.4svh,520px);
+ --pal:calc((var(--height) - var(--header)) * 1.055)
+}
+.invitation{text-align:center;width:var(--choices);margin:clamp(22px,3.8svh,46px) auto 0}
+.invitation h1{font-size:clamp(39px,5.55svh,56px);line-height:1.04;letter-spacing:-.032em;color:#1f3659}
+.together-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:clamp(18px,2.7svh,30px)}
+.together-options button{
+ position:relative;display:grid;grid-template-columns:42% 1fr 13%;align-items:center;
+ font:800 clamp(31px,2.65vw,39px)/1.07 var(--title);letter-spacing:-.028em;
+ border-radius:34px;padding:7px 6% 8px 4%;gap:3%;
+ box-shadow:0 6px 0 var(--base),inset 0 3px 1px #ffffff42,0 11px 15px -9px var(--shade);
+ background:linear-gradient(175deg,var(--light),var(--surface) 87%);color:var(--color);
+ min-height:clamp(102px,14.4svh,148px)
+}
+.together-options button span{padding-top:.08em;text-align:left}
+.choose-play{--light:#ffe796;--surface:#ffda69;--base:#f3b946;--color:#623811;--shade:#f8bc4e80}
+.choose-company{--light:#e3d8ff;--surface:#d2c1ff;--base:#b6a0ed;--color:#41307e;--shade:#9874e65e}
+.together-options button>svg:first-child{width:100%;height:auto;max-height:clamp(86px,12.5svh,130px);overflow:visible}
+.together-options button>svg:last-child{
+ background:#ffffffaf;stroke:var(--color);stroke-width:3.4px;border-radius:100%;
+ width:100%;max-width:39px;height:auto;padding:21%;justify-self:end
+}
+.together-options button:active,.invitation+.needs .need-options button:active{transform:translateY(4px);box-shadow:0 2px var(--base)}
+.app main .invitation+.needs{width:var(--choices);margin:clamp(31px,4.9svh,58px) auto 0}
+.invitation+.needs h2{display:flex;align-items:center;justify-content:center;gap:9px;font-size:clamp(22px,2.95svh,30px);letter-spacing:-.015em}
+.invitation+.needs h2:before,.invitation+.needs h2:after{content:'';flex:1;background:#e6e5de;height:2px;border-radius:2px;margin:0 10px 0 0}
+.invitation+.needs h2:after{margin:0 0 0 10px}
+.say-heart{width:1.08em;transform:rotate(-7deg);margin-top:-.04em}
+.app main .invitation+.needs .need-options{gap:18px;margin-top:clamp(14px,2.2svh,24px)}
+.invitation+.needs button{
+ padding:10px 6px;flex-direction:row;gap:clamp(6px,1vw,16px);
+ min-height:clamp(86px,11.8svh,118px);font-size:clamp(20px,1.66vw,24px);
+ border-radius:27px;box-shadow:0 5px 0 var(--base), inset 0 2px 1px #ffffff52;line-height:1.1
+}
+.invitation+.needs button span{padding-top:.1em}
+.invitation+.needs .need-picture{width:min(32%,80px);max-height:clamp(63px,9svh,88px)}
+.invitation+.needs .need-0{--pastel:#dcecff;--base:#bcd8fa;--ink:#274d83}
+.invitation+.needs .need-1{--pastel:#d4f5ea;--base:#afe6d4}
+.invitation+.needs .need-2{--pastel:#ffdfdf;--base:#ffc3c8}
+.ball-roll,.dozing{transform-origin:center;transform-box:fill-box}
+.buddy.Vakna .bubble{animation:none}
+.buddy.Tittut .bubble{animation-delay:.06s}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ .together-options button:hover,.invitation+.needs button:hover{translate:0 -3px}
+ .choose-play:hover .ball-roll{animation:roll-up .74s cubic-bezier(.27,.42,.3,.99)}
+ .choose-company:hover .dozing{animation:doze-off 1.2s ease}
+}
+@keyframes roll-up{0%{transform:rotate(0)}40%{transform:translateY(-13px) rotate(65deg)}70%{transform:translateY(2px) rotate(120deg)}100%{transform:rotate(0)}}
+@keyframes doze-off{50%{transform:translateY(5px) rotate(-8deg) scale(.93)}}
+@media(min-width:761px) and (max-width:950px){
+ .app[data-page=home]{--height:clamp(320px,44svh,404px)}
+ .invitation+.needs .need-picture{width:30%}
+ .together-options button>svg:first-child{max-height:104px}
+ .together-options button{min-height:110px}
+}
+@media(max-width:760px){
+ .app[data-page=home]{
+   --choices:min(91%,560px);
+   --height:calc(clamp(250px,41.5svh,412px) + env(safe-area-inset-top));
+   --pal:calc((var(--height) - var(--header))*.94);
+   padding-bottom:calc(99px + env(safe-area-inset-bottom))
+ }
+ .invitation{margin-top:clamp(18px,3.3svh,36px)}
+ .invitation h1{font-size:clamp(28px,8.35vw,41px)}
+ .together-options{gap:clamp(12px,3.55vw,21px);margin-top:clamp(14px,2svh,21px)}
+ .together-options button{
+   min-height:clamp(95px,15svh,158px);
+   border-radius:clamp(21px,6.6vw,31px);
+   display:flex;flex-direction:column;justify-content:center;
+   font-size:clamp(23px,6.3vw,30px);gap:3px;padding:8px 0 9px
+ }
+ .together-options button>svg:first-child{width:75%;height:clamp(58px,9.1svh,99px)}
+ .together-options button>svg:last-child{display:none}
+ .app main .invitation+.needs{margin-top:clamp(25px,4.4svh,44px)}
+ .invitation+.needs h2{font-size:clamp(19px,5.25vw,24px);gap:6px}
+ .invitation+.needs h2:before{margin-right:6px}
+ .invitation+.needs h2:after{margin-left:6px}
+ .app main .invitation+.needs .need-options{gap:clamp(9px,2.65vw,16px);margin-top:clamp(10px,1.8svh,18px)}
+ .app main .invitation+.needs .need-options button{
+   flex-direction:column;gap:4px;padding:8px 0 10px;min-height:clamp(80px,12.9svh,128px);
+   font-size:clamp(15px,4.25vw,22px);border-radius:clamp(18px,5vw,25px);letter-spacing:-.025em
+ }
+ .app main .invitation+.needs .need-picture{width:68%;height:clamp(46px,7.8svh,82px);max-height:none}
+}
+@media(max-width:760px) and (max-height:739px){
+ .app[data-page=home]{--height:calc(clamp(229px,39svh,290px) + env(safe-area-inset-top));padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+ .invitation{margin-top:17px}
+ .invitation h1{font-size:clamp(26px,8vw,32px)}
+ .together-options{margin-top:13px}
+ .together-options button{min-height:88px;padding:6px 0;gap:0;font-size:22px;border-radius:21px}
+ .together-options button>svg:first-child{height:8.6svh}
+ .app main .invitation+.needs{margin-top:25px}
+ .app main .invitation+.needs .need-options button{min-height:76px;padding:5px 0 7px;gap:2px}
+ .app main .invitation+.needs .need-picture{height:7.3svh}
+}
+@media(max-width:760px) and (max-height:600px){
+ .app[data-page=home]{--height:calc(225px + env(safe-area-inset-top))}
+ .together-options button{min-height:67px;display:grid;grid-template-columns:50% auto;padding-right:10px;gap:4px}
+ .together-options button>svg:first-child{width:100%;height:auto}
+ .app main .invitation+.needs .need-options button{min-height:70px}
+}

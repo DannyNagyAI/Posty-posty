@@ -1,0 +1,119 @@
+.buddy-svg{position:absolute;width:152.174%;height:163.043%;bottom:-12.61%;left:-26.087%;pointer-events:none;overflow:visible}
+.buddy .posty{touch-action:none;user-select:none;-webkit-touch-callout:none}
+.buddy{z-index:2}
+.buddy .bubble{pointer-events:none;z-index:3;font-size:clamp(16px,1.4vw,20px)}
+.buddy .hug-heart{transform-box:fill-box;transform-origin:center;animation:hold-heart 2.12s both}
+@keyframes hold-heart{0%,100%{opacity:0;transform:scale(.25)}22%,74%{opacity:1;transform:scale(1)}54%{transform:scale(1.09)}}
+.blue-tear{animation:drip 3.2s ease-in-out both}
+@keyframes drip{0%{opacity:0}25%,54%{opacity:1;translate:0 6px}84%,100%{opacity:0;translate:-5px 70px}}
+.touch-ring{position:absolute;inset:8% 6% 1%;border:5px solid white;box-shadow:0 0 0 4px #ff96ae92;border-radius:49%;animation:squeeze .54s ease-in-out forwards;pointer-events:none}
+@keyframes squeeze{0%,12%{opacity:0;scale:1.13}79%{opacity:.9}100%{scale:.95;opacity:0}}
+.quiet .touch-ring{display:none}
+.quick,.tricks,.picks,.wardrobe,.link,.home-link,.mood-title{display:flex;align-items:center;justify-content:center;gap:12px}
+.quick{position:relative;z-index:2;margin:22px auto 0}
+.quick button,.tricks button,.picks button,.wardrobe button{font-weight:850;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.22;min-height:44px;border-radius:22px;padding:8px 18px;background:#ffe5ec;box-shadow:0 3px #f7cdda;color:#813852}
+.quick button:hover,.tricks button:hover,.picks button:hover{filter:brightness(.978)}
+.wardrobe svg,.picks svg{width:21px;height:21px;stroke-width:2.4}
+.quick button:nth-child(2){background:#ebe7ff;box-shadow:0 3px #ddd6ff;color:#564590}
+.quick button:nth-child(3){background:#dff4ff;box-shadow:0 3px #c5e7f8;color:#2e5685}
+.app .checkin{padding-top:22px}
+.app .topics{margin-top:30px}
+.experience{position:relative;padding:67px 8px 18px;text-align:center;width:min(94%,610px);margin:auto}
+.experience h1{font-size:clamp(30px,3.2vw,40px);text-wrap:balance}
+.experience p{font-size:19px;font-weight:650;max-width:470px;margin:12px auto 24px;text-wrap:pretty;line-height:1.48}
+.home-link,.link{font-weight:830;min-height:44px;color:#315ec3;gap:6px;margin:auto;padding:6px 12px}
+.home-link{position:absolute;top:14px;left:2px;font-size:16px}
+.link{margin-top:23px}
+.tricks,.picks,.wardrobe{flex-wrap:wrap;gap:13px 10px}
+.tricks{display:grid;grid-template-columns:repeat(3,1fr);max-width:475px;margin:20px auto}
+.tricks button,.picks button{min-height:49px;border-radius:17px}
+.tricks button:nth-child(3n),.picks button:nth-child(3){background:#fff0c8;box-shadow:0 3px #ffdc92;color:#815519}
+.tricks button:nth-child(3n+1),.picks button:first-child{background:#e5eaff;box-shadow:0 3px #cfdaff;color:#4658a3}
+.picks .done,.picks [aria-pressed=true]{background:#4379e8!important;box-shadow:0 3px #275ac0!important;color:white!important}
+.wardrobe{margin:18px auto 20px;gap:5px}
+.wardrobe button{background:transparent;box-shadow:none;color:inherit;padding:8px 12px}
+.wardrobe button[aria-pressed=true]{background:#e1eeff;color:#325ebd}
+.world .picks button{color:#304c79;background:#f0f3ff;box-shadow:0 3px #dce5f6}
+.mood-title .mini{width:58px;flex-shrink:0}
+.mood-title .mini svg{width:100%}
+.mood-title h1{text-align:left}
+.room,.weather{pointer-events:none;position:absolute;inset:0 0 auto;height:calc(var(--height)*1.02);overflow:hidden}
+.room{background:linear-gradient(180deg,#fbd7bd,#fbe1bf 77%,#cb9e87 77%);border-radius:0 0 50% 50% / 0 0 7% 7%}
+.room svg{height:100%;width:min(100%,calc(var(--height)*2.12));margin:auto}
+.app:has(.room) .meadow{visibility:hidden}
+.app:has(.room) .room{height:calc(var(--height)*1.1)}
+.weather{height:calc(var(--height)*.88)}
+.app[data-weather="0"] .meadow,.app[data-weather="1"] .meadow{filter:saturate(.67);background:linear-gradient(#abc4e5,#dce8f9 73%,var(--paper) 89%)}
+.app:is([data-weather="0"],[data-weather="1"]) .sun{opacity:.15}
+.weather i{display:block;position:absolute;background:#fff9;height:16px;width:3px;border-radius:5px;rotate:18deg;animation:rainfall 2.35s linear infinite}
+@keyframes rainfall{0%{opacity:0;translate:20px -95px}15%,73%{opacity:.83}100%{opacity:0;translate:-20px 70px}}
+.soft-cloud{position:absolute;top:40%;left:18%;width:115px;height:39px;border-radius:60px;background:white;animation:pass-by 11s ease-in-out infinite alternate}
+.soft-cloud:before,.soft-cloud:after{content:'';position:absolute;width:60px;aspect-ratio:1;border-radius:100%;background:white;left:8px;top:-25px}
+.soft-cloud:after{top:-11px;left:47px}
+@keyframes pass-by{to{translate:8vw 6px}}
+.butterfly,.swallows{position:absolute;width:60px;top:46%;left:calc(50% - var(--pal)*.88);animation:float-bug 5s ease-in-out alternate infinite}
+.wings{transform-origin:32px 28px;animation:flap .43s ease-in-out alternate infinite}
+@keyframes flap{to{scale:.37 1}}
+@keyframes float-bug{0%{transform:rotate(-14deg)}47%{transform:translate(-17px,-17px) rotate(7deg)}100%{transform:translate(24px,32px) rotate(22deg)}}
+.swallows{width:118px;top:36%;animation:fly 9s ease-in-out alternate infinite}
+@keyframes fly{to{translate:32px 45px}}
+.app[data-weather="3"] .petals{transform-box:fill-box;transform-origin:center;animation:grow .85s ease-out both}
+@keyframes grow{from{scale:.05;opacity:0}76%{scale:1.16}to{scale:1;opacity:1}}
+.plant-button,.pet-button{position:absolute;top:calc(var(--height) - var(--pal)*.44);width:calc(var(--pal)*.37);min-width:52px;z-index:3}
+.plant-button{left:calc(50% - var(--pal)*.95)}
+.pet-button{right:calc(50% - var(--pal)*.91)}
+.animal,.plant{transform-box:fill-box;transform-origin:center bottom;animation:grow .65s ease-out}
+.plant-button:active .plant,.pet-button:active .animal{scale:.91}
+.app:has(.stage .Vinka) .animal{animation:greet-friend 1.4s ease}
+@keyframes greet-friend{22%,55%{translate:0 -16px;rotate:-9deg}40%,77%{translate:0 0;rotate:6deg}}
+@media(min-width:761px){
+ .app:not(.secondary){--height:clamp(304px,38vh,419px)}
+ .buddy[data-pose=sad] .bubble{top:26%}
+ .app .buddy .bubble{left:98%}
+ .app .moods{margin-top:10px}
+ .app:has(.visiting) .topics{margin-top:30px}
+}
+@media(min-width:761px) and (max-width:900px){
+ .app .buddy .bubble{left:92%;font-size:15px;padding-inline:14px}
+}
+@media(max-width:760px){
+ .buddy .bubble{padding-inline:13px}
+ .quick{margin-top:16px;gap:8px}
+ .quick button,.tricks button,.picks button,.wardrobe button{font-size:15px;gap:5px;padding:8px 12px}
+ .wardrobe svg,.picks svg{width:19px;height:19px}
+ .tricks button{flex-direction:column;min-height:70px}
+ .app .checkin{padding-top:19px}
+ .app .topics{margin-top:24px}
+ .app .experience{padding-top:64px}
+ .experience p{font-size:17px}
+ .experience .home-link{top:13px}
+ .app .moods{margin-top:11px}
+ .world .picks{gap:7px}
+ .world .picks button{font-size:14px;padding:7px 10px}
+ .mood-title .mini{width:50px}
+ .pet-button,.plant-button{width:min(17vw,80px);top:calc(var(--height) - min(20vw,93px))}
+ .pet-button{right:4%}.plant-button{left:4%}
+ .app .buddy .bubble{font-size:15px;top:-42px}
+ .app .buddy[data-pose=sad] .bubble{top:-44px}
+ .app:has(.room) .room svg{width:100%;transform:scale(.78,1);overflow:visible}
+ .butterfly,.swallows{left:9%;top:55%;width:10vw}
+ .swallows{width:18vw}
+ .soft-cloud{left:2%;width:90px;scale:.7}
+}
+@media(max-width:364px){
+ .quick{gap:7px}
+ .quick button,.picks button,.wardrobe button{font-size:14px;padding:7px 9px}
+ .world .picks button{font-size:13px;padding:7px 8px}
+ .app .buddy .bubble{font-size:13px}
+}
+.app .buddy .bubble{width:max-content;max-width:min(235px,54vw);line-height:1.28}
+.app .buddy button.bubble{pointer-events:auto;min-height:44px;max-width:calc(100vw - 24px);padding-inline:13px;white-space:nowrap}
+.app .buddy button.bubble svg{transform:none}
+@media(min-width:761px) and (max-width:955px){
+ .app .buddy button.bubble{max-width:calc(50vw - var(--pal)*.42 - 12px);white-space:normal}
+}
+.app .experience .home-link{top:18px}
+.app[data-weather="0"] .sun{visibility:hidden}
+.app .room{background:linear-gradient(180deg,#fbd7bd,#fbe1bf 76.9%,#fff1d2 77% 79%,#cb9e87 79.1%)}
+@media(min-width:761px) and (max-width:900px){.app .buddy .bubble{max-width:165px;white-space:normal}}
+@media(max-width:760px){.app:has(.room) .room svg{transform:scale(.7,1)}}

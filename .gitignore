@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.*
+voice/elevenlabs/
+work/inline/compact/
+Posty.html
+Posty*.zip
+artwork/posty/build/
+work/
+.DS_Store

@@ -1,0 +1,91 @@
+/* Keep both modes within reach without a settings detour. */
+.calm-start,.calm-exit,.just-rest{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border-radius:26px;font-size:16px;line-height:1.2;font-weight:850;padding:8px 15px}
+.calm-start{background:#f5f2ff;color:#4e467e;box-shadow:0 3px #8daadc54}
+.calm-start svg{fill:#b0a5ec;stroke:#675ca8}
+.app .tools{gap:9px}
+.app header .tools button{flex-shrink:0;white-space:nowrap}
+.app .note-page,.app.note-page{padding:0}
+.app.note-page .showing{min-height:100svh;padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:calc(25px + env(safe-area-inset-bottom))}
+@media(min-width:761px){
+ .app header{width:min(1260px,94%)}
+ .app header nav{position:static;transform:none;margin-left:clamp(0px,calc((100vw - 980px)*.6),165px)}
+ .app header nav button{gap:6px;padding:12px clamp(8px,calc(5vw - 39px),19px)}
+ .app:not(.moonlit) .needs{margin-top:clamp(28px,5vh,60px)}
+ .app:not(.moonlit) .need-options{margin-top:24px}
+}
+@media(min-width:761px) and (max-width:970px){
+ .app .tools{gap:6px}
+ .app .logo{font-size:35px}
+ .app header nav{gap:0}
+ .app header nav button{font-size:14px;gap:4px;padding-inline:8px}
+ .app header .tools .calm-start{font-size:15px;padding-inline:10px;gap:5px}
+ .app header nav button svg{width:20px}
+}
+@media(min-width:761px) and (max-width:839px),(max-width:354px){
+ .app header .tools .read-aloud{min-width:44px;width:44px;padding:0}
+ .app header .tools .read-aloud span{display:none}
+}
+@media(max-width:760px){
+ .app:has(.needs) .stage{overflow-x:clip}
+ .app .tools{gap:7px}
+ .app header{width:92%}
+ .app header .tools .calm-start{font-size:15px;padding-inline:12px}
+ .app nav{padding-bottom:calc(7px + env(safe-area-inset-bottom))}
+}
+@media(max-width:424px){
+ .app header{width:94%}
+ .app header .tools{gap:5px}
+ .app header .tools .calm-start{font-size:14px;padding-inline:10px;gap:5px}
+ .app header .logo{font-size:33px}
+ .app:not(.moonlit) header .tools .read-aloud{font-size:14px;min-width:89px;gap:4px;padding-inline:7px}
+}
+@media(max-width:376px){
+ .app header .logo{font-size:30px}
+ .app:not(.moonlit) header .tools .calm-start{padding-inline:7px;gap:4px}
+}
+@media(max-width:354px){
+ .app:not(.moonlit) header .tools .read-aloud{min-width:44px;padding:0}
+}
+@media(max-width:365px) and (max-height:620px){
+ .app:not(.moonlit) .needs{margin-top:15px}
+ .app .need-options button{gap:4px;padding:6px 0 11px}
+ .app .need-options .need-picture{width:57px}
+ .app .needs .need-options{margin-top:12px}
+}
+/* Quiet mode has its own contrast and always uses still art. */
+.app.moonlit{background:#1e2c49;color:#f4f3fc;padding-bottom:calc(32px + env(safe-area-inset-bottom));text-align:center;--scene:clamp(304px,40svh,410px);--paper:#1e2c49}
+.app.moonlit header{position:relative;z-index:4;width:min(760px,92%)}
+.app.moonlit .calm-exit,.app.moonlit .read-aloud,.just-rest,.app.moonlit .hide-note{background:#364968;box-shadow:none;color:#f4f3ff}
+.app.moonlit .calm-exit svg,.just-rest svg{color:#ffe8b6}
+.app.moonlit .read-aloud.speaking{color:#1e2c49;background:#d3d9f7}
+.evening-scene{height:calc(var(--scene) - var(--header));display:flex;align-items:end;justify-content:center}
+.lake{position:absolute;inset:0 auto auto 50%;transform:translateX(-50%);width:100%;height:var(--scene);pointer-events:none}
+.moon{position:absolute;left:max(9%,calc(50% - 320px));top:calc(var(--header) + 10px);width:clamp(54px,13vw,84px);filter:drop-shadow(0 0 20px #ffe4af40)}
+.rest-buddy{display:block;width:calc((var(--scene) - var(--header))*.94);aspect-ratio:1;position:relative;border-radius:40%}
+.still-buddy{position:absolute;inset:0;filter:saturate(.91)}
+.still-buddy .floor{opacity:.6;background:radial-gradient(closest-side,#0c102b,transparent)}
+.app.moonlit .needs{margin-top:16px}
+.app.moonlit .needs h1,.rest-text h1{font-size:clamp(28px,7vw,37px);letter-spacing:-.02em}
+.moonlit .need-options button{background:#304363;color:#f1f3ff;box-shadow:none;padding-block:12px 14px;gap:5px}
+.moonlit .need-options .need-picture{width:min(66%,82px);filter:saturate(.65) brightness(.93)}
+.app.moonlit button:active{transform:none;background:#485d80}
+.app.moonlit button:focus-visible{outline-color:#ffeca9}
+.moonlit .just-rest{display:flex;margin:25px auto 0;background:#34466c;min-height:50px;padding-inline:25px;font-size:18px}
+.app.moonlit.note-page{padding:0}
+.app.moonlit .showing{background:#1e2c49;color:#f3f5ff}
+.app.moonlit .sheet{background:#2c3d5b;box-shadow:none}
+.app.moonlit .sheet h1{color:#f3f5ff}
+.app.moonlit .sheet .need-picture{filter:saturate(.7)}
+.app.moonlit .sheet .read-aloud{background:#465b80}
+.app.moonlit .sheet .read-aloud.speaking{color:#172845;background:#d3d9f7}
+.rest-text{padding:25px 20px 0;margin:auto;max-width:445px}
+.rest-text p{font-size:clamp(18px,4vw,21px);line-height:1.5;font-weight:650;text-wrap:balance;margin:11px 0 0;color:#d4dbeb}
+@media(max-width:760px){
+ .app.moonlit{--scene:calc(clamp(244px,38svh,332px) + env(safe-area-inset-top))}
+ .moon{left:6%}
+ .app.moonlit .calm-exit{font-size:15px;padding-inline:13px}
+}
+@media(max-width:430px){
+ .rest-buddy{max-width:63%}
+ .app.moonlit .needs{margin-top:13px}
+}

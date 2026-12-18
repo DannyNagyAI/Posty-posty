@@ -1,0 +1,145 @@
+/* Each vignette animates its own SVG layers. They rest between gestures. */
+.emoji{overflow:visible}
+.emoji g,.emoji .tear,.picture :is(.prop,.charge,.bolt,.zip,.school-supplies,.chat-heart,.chat-question,.chat-reply,.visit-list,.cross,.tally){
+  transform-box:fill-box;transform-origin:center
+}
+.replay{display:block;position:relative;border-radius:20px;flex-shrink:0}
+.replay svg{width:100%}
+.mini.replay:active{transform:scale(.94)}
+.features .left-eye,.features .right-eye{transform-origin:50% 56%}
+.laugh-lines,.chat-dot,.visit-list,.school-supplies{opacity:0}
+.act .expression-0 .features{animation:kind-tilt 1.65s ease-in-out}
+.act .tear{animation:drop-tear 1.65s ease-in-out}
+.act .expression-0 :is(.left-eye,.right-eye){animation:blink 1.45s ease-in-out}
+@keyframes kind-tilt{
+  36%,58%{transform:rotate(-6deg) translate(-1px,4px)}
+  84%{transform:rotate(2deg) translate(0,-1px)}
+}
+@keyframes drop-tear{
+  0%,24%{transform:scale(.8)}
+  48%{opacity:1;transform:translate(-1px,5px) scale(1.13)}
+  64%{opacity:0;transform:translate(-2px,19px) scale(.6,1.3)}
+  69%{opacity:0;transform:translate(1px,-1px) scale(.26)}
+  96%{opacity:1}
+}
+@keyframes blink{30%,48%{transform:scaleY(1)}38%,41%{transform:scaleY(.08)}}
+.act .expression-1 .features{animation:unsure 1.5s ease-in-out}
+.act .expression-1 :is(.left-eye,.right-eye){animation:glance 1.5s ease-in-out}
+@keyframes unsure{25%,36%{transform:translateX(-3px) rotate(-8deg)}65%,76%{transform:translateX(3px) rotate(6deg)}}
+@keyframes glance{12%,35%{transform:translateX(-3px)}52%,78%{transform:translateX(3px)}}
+.act .expression-2 .features{animation:nod 1.15s ease-in-out}
+.act .expression-2 :is(.left-eye,.right-eye){animation:blink 1.15s}
+@keyframes nod{16%{transform:translateY(-3px)}39%{transform:translateY(5px) scaleY(.94)}68%{transform:translateY(-2px)}}
+.act .expression-3 .right-eye{animation:wink .98s ease}
+.act .expression-3 .features{animation:happy-tilt 1s ease-in-out}
+.act .expression-3 .blush{animation:cheeks 1s}
+@keyframes happy-tilt{38%,56%{transform:rotate(-11deg) translateY(-2px)}80%{transform:rotate(3deg)}}
+@keyframes wink{18%,62%{transform:scaleY(1)}30%,50%{transform:scale(1.55,.14) rotate(-12deg)}}
+@keyframes cheeks{40%{transform:translateY(-3px) scale(1.08);opacity:1}}
+.act .expression-4{animation:giggle .98s cubic-bezier(.36,0,.24,1)}
+.act .laugh-lines{animation:laughter .94s ease-out}
+@keyframes giggle{
+  12%{transform:translateY(3px) scale(1.1,.88)}
+  35%{transform:translateY(-10px) rotate(-9deg) scale(.98,1.07)}
+  55%{transform:translateY(2px) scale(1.06,.94)}
+  75%{transform:translateY(-5px) rotate(6deg)}
+}
+@keyframes laughter{12%{transform:scale(.82);opacity:0}32%,47%{opacity:1}78%{transform:scale(1.18);opacity:0}}
+
+/* Body: a pair of beats and a single traveling pulse. */
+.act .topic-0 .prop{animation:lub-dub 1.46s ease-in-out}
+.heart-trace{stroke-dasharray:1;stroke-dashoffset:0}
+.act .heart-trace{animation:trace 1.46s ease-in-out}
+@keyframes lub-dub{
+  10%{transform:scale(.96)}
+  21%{transform:scale(1.12)}
+  34%{transform:scale(.99)}
+  45%{transform:scale(1.075)}
+  63%{transform:scale(.985)}
+  80%{transform:scale(1.008)}
+}
+@keyframes trace{0%{stroke-dashoffset:0}17%{stroke-dashoffset:-1}17.1%{stroke-dashoffset:1}78%{stroke-dashoffset:0}}
+/* The level settles at the child's choice, even if animations are off. */
+.picture .charge{transform-origin:center bottom;transform:scaleY(var(--level))}
+.act .charge{animation:refill 1.15s cubic-bezier(.32,.68,.26,1)}
+.act .bolt{animation:energise 1.12s ease}
+.act .topic-1 .prop{animation:balance 1.25s ease-in-out}
+@keyframes refill{0%{transform:scaleY(.02)}83%{transform:scaleY(calc(var(--level) * 1.035))}}
+@keyframes energise{8%,35%{transform:scale(.78);opacity:.66}68%{transform:scale(1.2) rotate(6deg)}84%{transform:scale(.96)}}
+@keyframes balance{34%{transform:rotate(-16deg)}67%{transform:rotate(4deg)}}
+/* Pencil and notebook slide behind the pocket, then the pull closes. */
+.picture .school-supplies{transform-origin:50% 100%}
+.act .school-supplies{animation:pack 1.65s cubic-bezier(.36,.1,.23,1)}
+.act .zip{animation:zipper 1.65s ease-in-out}
+.act .topic-2 .prop{animation:settle-bag 1.65s ease-in-out}
+@keyframes pack{
+  0%,17%,78%,100%{opacity:0;transform:translateY(33px) scale(.85)}
+  22%,71%{opacity:1}
+  42%{opacity:1;transform:translateY(-13px) rotate(6deg)}
+  57%{opacity:1;transform:translateY(-6px) rotate(-5deg)}
+}
+@keyframes zipper{
+  18%,76%{transform:translateX(-33px) rotate(12deg)}
+  89%{transform:translateX(3px) rotate(-19deg)}
+}
+@keyframes settle-bag{
+  19%{transform:rotate(6deg)}
+  48%{transform:rotate(-4deg) translateY(-3px)}
+  77%{transform:scale(1.06,.94) translateY(3px)}
+  92%{transform:translateY(-2px)}
+}
+.act .tally{animation:stamp .48s cubic-bezier(.17,.68,.32,1.5)}
+@keyframes stamp{from{transform:scale(.3) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
+/* The reply comes after the first bubble speaks. */
+.act .chat-question{animation:say 1.65s ease-in-out}
+.act .chat-reply{animation:respond 1.65s ease-in-out}
+.act .chat-dot{animation:typing .64s ease-in-out calc(.18s + var(--dot)*.1s)}
+.act .chat-heart{animation:send-love 1.65s ease-out}
+@keyframes say{19%{transform:translateY(-7px) rotate(-6deg) scale(1.07)}39%{transform:rotate(2deg)}72%{transform:translateY(3px) rotate(5deg)}}
+@keyframes respond{24%{transform:translateY(4px) scale(.9)}62%{transform:translate(0,-6px) rotate(6deg) scale(1.1)}82%{transform:translateY(1px)}}
+@keyframes typing{15%,83%{opacity:1}45%{opacity:1;transform:translateY(-7px)}}
+@keyframes send-love{8%,60%{opacity:0;transform:scale(.3)}73%{transform:scale(1.27);opacity:1}88%{transform:scale(.97)}}
+/* The clipboard stays open once the child has chosen a question. */
+.picture .visit-list{transform-origin:50% 96%}
+.visit-list.filled{opacity:1}
+.act .visit-list:not(.filled){animation:show-list 1.9s ease-in-out}
+.act .cross{animation:fold-away 1.9s ease-in-out}
+.act .visit-list.filled{animation:stamp .44s ease-out}
+.act .visit-tick{stroke-dasharray:1;animation:mark .27s ease-out calc(.55s + .115s * var(--row)) backwards}
+.act .filled .visit-tick{animation-delay:calc(.12s + .085s * var(--row))}
+@keyframes show-list{
+  0%,12%,96%,100%{transform:scale(.4) translateY(18px);opacity:0}
+  30%{transform:scale(1.02) rotate(-9deg);opacity:1}
+  42%,79%{opacity:1;transform:rotate(-7deg)}
+}
+@keyframes fold-away{14%,89%{transform:scale(.5);opacity:0}32%,72%{opacity:0}}
+@keyframes mark{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.options [aria-pressed=true] .square{animation:stamp .3s ease-out}
+.options [aria-pressed=true] .square path{stroke-dasharray:23;animation:mark-check .4s ease-out}
+@keyframes mark-check{from{stroke-dashoffset:23}to{stroke-dashoffset:0}}
+.setting span:before{transition:transform .28s cubic-bezier(.2,.8,.2,1.45)}
+.note{animation:lift-note .42s ease-out}
+@keyframes lift-note{from{opacity:0;transform:translateY(8px) rotate(-1.5deg)}}
+.quiet *,.quiet *:before,.quiet *:after{animation:none!important;transition:none!important}
+.prize{--pal:138px;width:var(--pal);margin:14px auto 8px;position:relative}
+.prize .friend{z-index:1}
+.panel .circle{z-index:5}
+.friend.Dansa .floor{animation:skip-shadow 1.65s both}
+@keyframes skip-shadow{66%,90%{transform:none;opacity:1}78%{transform:scale(.7);opacity:.63}}
+@media(max-width:760px){
+ .Dansa .bubble{animation:dance-label 1.68s ease-in-out}
+ .prize{--pal:116px;margin-block:12px}
+}
+@keyframes dance-label{0%,100%{translate:0 0}50%{translate:0 -6px}76%{translate:0 -20px}}
+
+/* Short scene responses tied to the mascot, with no background loop. */
+.app:has(.stage .Vinka) .sun svg{animation:sun-greeting 1.4s ease-in-out}
+.app:has(.stage .Vinka) .rays{transform-origin:60px 60px;animation:sun-turn 1.4s ease-in-out}
+.app:has(.stage .Hoppa) .petals{animation:land-sway .31s ease-out calc(.69s + .06s * var(--lag))}
+.app:has(.stage .Dansa) .petals{animation:dance-sway .65s ease-in-out calc(.18s * var(--lag)) 2}
+nav button:nth-child(2)[aria-current] svg{animation:orient .7s ease-out}
+@keyframes sun-greeting{28%{transform:translateY(-6px) rotate(9deg)}54%{transform:translateY(2px) rotate(-8deg)}80%{transform:translateY(-2px) rotate(6deg)}}
+@keyframes sun-turn{100%{transform:rotate(60deg)}}
+@keyframes land-sway{43%{transform:translateY(-7px) rotate(14deg)}74%{transform:translateY(1px) rotate(-3deg)}}
+@keyframes dance-sway{24%{transform:translateX(4px) rotate(14deg)}72%{transform:translateX(-4px) rotate(-16deg)}}
+@keyframes orient{from{transform:rotate(-94deg)}60%{transform:rotate(14deg)}85%{transform:rotate(-5deg)}}
