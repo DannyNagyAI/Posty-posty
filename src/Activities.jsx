@@ -27,7 +27,8 @@ function Settings({enterCalm,sound,toggleSound,motion,setMotion,reset,close,auto
    <summary>För vuxna · Om Posty</summary>
    <p>Lugnt läge visar bara hjälpkort och vila. Du kan lämna det med knappen Vanligt läge.</p>
    <p>Posty är en gratis kompis för barn med postcovid. Här finns inga poängkrav. Du får pausa när du vill.</p>
-   <p>Tryck på Lyssna för att höra Postys datorröst. Du kan lyssna även om ljudeffekterna är avstängda.</p>
+   <p>Postys röst är förinspelad med ElevenLabs (elevenlabs.io). Uppspelningen sker på enheten. Inga svar skickas till ElevenLabs.</p>
+   <p>Tryck på Lyssna för att höra Posty. Du kan lyssna även om ljudeffekterna är avstängda.</p>
    <p>Posty kan inte bedöma hur du mår. Berätta för en trygg vuxen om du mår dåligt. Kontakta vården om du har frågor om din hälsa.</p>
    <p>Hjälpkorten och dina egna meddelanden läses bara upp när du trycker på knappen. I Lugnt läge rör sig bara Postys ansikte när du lyssnar.</p>
    <p>Posty minns dina stjärnor, din värld, inställningar och senaste besöksdag när det går att spara. Dina svar om hur du mår sparas inte.</p>

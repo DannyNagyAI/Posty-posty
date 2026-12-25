@@ -51,14 +51,27 @@ test('Avstängt minne, känslor, vila och hjälpkort ger inga lekförslag',()=>{
   }
 })
 
-test('Alla svenska repliker har munrörelser som täcker ljudklippet',()=>{
-  const pack=recordings()
+test('Alla repliker i standardbygget kommer från den valda Posty-rösten',()=>{
+  const posty=recordings(undefined,'posty')
+  if(!process.env.POSTY_VOICE)assert.deepEqual(recordings(),posty)
+  for(const id of Object.keys(lines)){
+    const mp3=Buffer.from(posty[id],'base64')
+    assert.ok(mp3.equals(readFileSync(new URL('./posty/'+id+'.mp3',import.meta.url))),id)
+    assert.ok(!mp3.equals(readFileSync(new URL('./sv/'+id+'.mp3',import.meta.url))),id)
+  }
+  assert.equal(posty.doTittut,posty.peekShow)
+  assert.equal(posty.need0,posty.option2_0)
+  assert.equal(posty.need1,posty.option2_2)
+})
+
+for(const name of ['posty','sv'])test('Munrörelserna täcker alla ljudklipp i '+name,()=>{
+  const pack=recordings(undefined,name)
   assert.deepEqual(Object.keys(pack.mouth).sort(),[...Object.keys(lines),'intro'].sort())
   assert.deepEqual(Buffer.from(pack.intro,'base64'),readFileSync(new URL('./posty/intro.mp3',import.meta.url)))
   for(const [id,track] of Object.entries(pack.mouth)){
     assert.match(track,/^[.MAIOUFSLE]+$/,id)
     assert.ok(new Set(track).size>=4,id)
-    // Piper export uses constant 48 kb/s. Allow for the MP3 header and padding.
+    // Both releases use constant 48 kb/s. Allow for the MP3 header and padding.
     const seconds=Buffer.byteLength(pack[id],'base64')/6000
     assert.ok(Math.abs(track.length/40-seconds)<.15,id)
   }

@@ -54,34 +54,38 @@ Systemets inställning för minskad rörelse används första gången appen öpp
 
 ## Postys svenska röst
 
-På **Hem** kan du trycka på pratbubblan **Hej, jag är Posty!**. Den spelar den valda [rösten Posty i ElevenLabs](https://elevenlabs.io/app/voice-lab?voiceId=ueWCxb1avcOIfui92BOs). Hälsningen är de två första meningarna ur röstprov 1. Den spelas direkt från appens ljudpaket, även offline. Tryck på bubblan igen eller på **Stoppa** för att avbryta. I `voice/posty` finns ljudet, texten och de uppskattade tiderna för munrörelserna. Röstprovet har anpassats till appens ljudnivå.
+Postys svenska röst skapades med [ElevenLabs](https://elevenlabs.io). Standardbygget använder den valda [rösten Posty](https://elevenlabs.io/app/voice-lab?voiceId=ueWCxb1avcOIfui92BOs) för hälsningen och samtliga 118 repliker. De 115 unika texterna spelades in med Flash v2.5. Tre repliker används på mer än ett ställe. På **Hem** kan du spela den ursprungliga hälsningen genom att trycka på **Hej, jag är Posty!**. Tryck igen eller välj **Stoppa** för att avbryta.
+
+Samtliga färdiga ljudklipp finns i `voice/posty`. En vanlig installation, ett bygge och uppspelning i appen använder inga ElevenLabs-krediter. Varken Vercel eller webbläsaren behöver någon API-nyckel.
 
 Tryck på **Lyssna** i sidhuvudet eller i en övning. Posty läser alternativen ett i taget. En ram visar vilket val rösten beskriver på Hem, i menyn med lekar, under Min dag, i Utforska, i Stjärnor och i övningarnas listor. **Stoppa** avbryter. Uppspelningen avbryts också när du byter text, stänger en övning eller lämnar appen. Under **Inställningar** kan du slå på **Läs svar automatiskt** för svar, berättelser och avslutningar. Det är av från början. Hjälpkort och personliga meddelanden läses alltid upp först efter ett eget tryck. Ljudeffekter styrs separat.
 
-De övriga 118 svenska MP3-klippen i `voice/sv` använder Piper-rösten. Filerna ligger i ett gemensamt paket oavsett barnets val. Meddelanden till skolan och vården spelas upp mening för mening i vald ordning. Varken barnets val eller den sammansatta texten skickas till en taltjänst. Ingen mikrofon används.
+Ljudfilerna hämtas i ett gemensamt paket och fungerar offline när webbappen har sparats på enheten. Meddelanden till skolan och vården spelas upp mening för mening i vald ordning. Varken barnets val eller den sammansatta texten skickas till en taltjänst. Ingen mikrofon används.
 
 ### Läppsynk och känslor
 
-`voice/record.py` hämtar längden på varje språkljud ur röstmodellen. `voice/sv/mouth.json` innehåller 40 munformer per sekund för varje klipp. `src/Reader.jsx` använder ljudets uppspelningsklocka och volym tillsammans med de sparade tidsangivelserna. `src/mouth.js` ritar formen i Postys ansikte och stänger munnen vid pauser. `src/Speech.jsx` väljer ett uttryck för varje svar. När repliken är klar visar Posty glädje, nyfikenhet, omtanke eller lugn en kort stund. Med rörelser avstängda hörs rösten samtidigt som bilden är stilla.
+`voice/posty/mouth.json` innehåller en uppskattad munform var 25:e millisekund. De svenska språkljuden har fördelats över ordens tidsangivelser från ElevenLabs. För en inspelning med flera repliker användes manuella frasgränser. Den ursprungliga hälsningen har en separat tidslinje i `voice/posty/intro.json`. `src/Reader.jsx` använder ljudets uppspelningsklocka och volym tillsammans med de sparade tidsangivelserna. `src/mouth.js` ritar formen i Postys ansikte och stänger munnen vid pauser. `src/Speech.jsx` väljer ett uttryck för varje svar. När repliken är klar visar Posty glädje, nyfikenhet, omtanke eller lugn en kort stund. Med rörelser avstängda hörs rösten samtidigt som bilden är stilla.
 
 Om ljudformatet inte stöds försöker appen använda en svensk röst som webbläsaren anger är lokal. Läppsynk med reservrösten eller ett tillvalspaket utan egna tidsangivelser blir ungefärlig.
 
 Klippens manus finns i `src/narration.js`, `src/guide.js`, `src/companion.js`, `src/requests.js` och `src/content.js`. Kör `npm test` för att kontrollera manus, minne, ordningsföljd och ElevenLabs-koden med simulerade svar. Kör `npm run build` för att skapa webbappen. Bygget kontrollerar att klippens sparade manus är aktuellt.
 
-### Skapa ljud lokalt
+### Alternativt röstpaket med Piper
 
-Standardrösten är syntetiserad med Piper och [sv_SE-nst-medium från KBLab](https://huggingface.co/rhasspy/piper-voices/tree/main/sv/sv_SE/nst/medium). Röstens träningsdata anges som CC0 i modellkortet. Tonhöjd och klang har bearbetats med Praat och ljudstyrkan med FFmpeg. Röstmodellen ingår inte i webbappen.
+Kör `POSTY_VOICE=sv npm run build` för att använda det tidigare röstpaketet i `voice/sv`. Hälsningen är densamma i båda versionerna. `voice/record.py` beräknar munrörelser från röstmodellens tider för språkljuden.
 
-Om du vill spela in standardpaketet på nytt, installera FFmpeg samt Pythonpaketen `piper-tts==1.9.2`, `praat-parselmouth==0.4.7`, `onnx==1.23.2` och `numpy`. Lägg modellens onnx- och onnx.json-filer bredvid varandra. Kör `python3 voice/record.py /sökväg/sv_SE-nst-medium.onnx voice/sv` och bygg sedan om appen. Granska uttal, särskilt namn och medicinska ord, före användning med barn.
+Den alternativa rösten är syntetiserad med Piper och [sv_SE-nst-medium från KBLab](https://huggingface.co/rhasspy/piper-voices/tree/main/sv/sv_SE/nst/medium). Röstens träningsdata anges som CC0 i modellkortet. Tonhöjd och klang har bearbetats med Praat och ljudstyrkan med FFmpeg. Röstmodellen ingår inte i webbappen.
+
+Om du vill spela in Piper-paketet på nytt, installera FFmpeg samt Pythonpaketen `piper-tts==1.9.2`, `praat-parselmouth==0.4.7`, `onnx==1.23.2` och `numpy`. Lägg modellens onnx- och onnx.json-filer bredvid varandra. Kör `python3 voice/record.py /sökväg/sv_SE-nst-medium.onnx voice/sv` och bygg sedan om appen. Granska uttal, särskilt namn och medicinska ord, före användning med barn.
 
 Lägg till `--missing` efter `voice/sv` om du enbart vill göra nya eller ändrade repliker. Då återanvänds klipp med oförändrad text och sparade munrörelser.
 
 ### Valfri inspelning av fler repliker med Postys röst
 
-Det här är ett verktyg för den som skapar appen. Ingen ElevenLabs-nyckel behövs för att öppna eller använda Posty. Verktyget läser enbart manus. Inget skickas av det vanliga bygget eller av testerna.
+Stegen nedan gäller en separat nyinspelning i `voice/elevenlabs`. De behövs inte för att använda den färdiga rösten. En nyinspelning drar krediter även om motsvarande klipp finns i `voice/posty`. Ingen ElevenLabs-nyckel behövs för att öppna eller använda Posty. Verktyget läser enbart manus. Inget skickas av det vanliga bygget eller av testerna.
 
 1. Kör `npm run voice` för att se antal klipp och tecken utan anrop. Den färdiga hälsningen ligger utanför denna lista.
 2. Ange `ELEVENLABS_API_KEY` i byggmiljön. Postys sparade röst är förvald via `voice/posty/intro.json`. Om du vill byta röst kan du ange `ELEVENLABS_VOICE_ID`. Håll nyckeln hemlig. Använd aldrig VITE-prefix eller klientkod.
 3. När användning av krediter är godkänd, kör `npm run voice -- --sample` för enbart inledningen i Min dag. Lyssna på `voice/elevenlabs/home.mp3`.
 4. Kör `npm run voice -- --generate` för resten. Redan färdiga klipp återanvänds när rösten, inställningarna och texten är desamma. Varje nytt klipp förbrukar krediter. Verktyget använder [ElevenLabs Create speech](https://elevenlabs.io/docs/api-reference/text-to-speech/convert), Flash v2.5 och språkkoden sv.
-5. Kör `POSTY_VOICE=elevenlabs npm run build` för att paketera rösten. En vanlig `npm run build` återställer Piper-rösten. Kontrollera [ElevenLabs publiceringsvillkor](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform) före distribution. Gratisplanen är för icke-kommersiellt bruk och kräver källangivelse vid publicering.
+5. Kör `POSTY_VOICE=elevenlabs npm run build` för att paketera rösten. En vanlig `npm run build` återställer den färdiga Posty-rösten. Kontrollera [ElevenLabs publiceringsvillkor](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform) före distribution. Gratisplanen är för icke-kommersiellt bruk och kräver källangivelse vid publicering.
